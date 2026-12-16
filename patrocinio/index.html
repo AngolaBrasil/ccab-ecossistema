@@ -269,7 +269,7 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
         <p class="p-lg muted">Patrocine o ecossistema de mídia da Câmara de Comércio Angola Brasil e esteja presente nas conversas, oportunidades e conexões estratégicas entre os dois países.</p>
         <div class="row">
           <a class="btn btn-solid" href="#cotas">Conheça as cotas <span class="arr">→</span></a>
-          <button class="link-u" type="button" data-lead="midiakit">Receber o mídia kit →</button>
+          <button class="link-u" type="button" data-lead="midiakit">Baixar o mídia kit →</button>
         </div>
       </div>
       <figure class="pt-visual">
@@ -399,7 +399,7 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
   <section class="pt-cta" aria-labelledby="t-cta">
     <div class="wrap pt-cta-in">
       <h2 id="t-cta">Vamos conectar sua marca a <em>novas oportunidades?</em></h2>
-      <div class="row"><button class="btn btn-solid" type="button" data-lead="patrocinio">Solicitar proposta <span class="arr">→</span></button><button class="btn btn-ghost" type="button" data-lead="midiakit">Receber o mídia kit <span class="arr">→</span></button></div>
+      <div class="row"><button class="btn btn-solid" type="button" data-lead="patrocinio">Solicitar proposta <span class="arr">→</span></button><button class="btn btn-ghost" type="button" data-lead="midiakit">Baixar o mídia kit <span class="arr">→</span></button></div>
     </div>
   </section>
 </main>
@@ -493,7 +493,7 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
   /* janela de cadastro das iscas */
   const LEAD={
     patrocinio:{k:"Patrocínio",t:"Solicitar proposta de patrocínio",d:"Conte sobre a sua marca. A diretoria da Câmara retorna com a proposta, os valores e as vagas disponíveis em cada cota.",btn:"Solicitar proposta",ok:"Pedido recebido. A diretoria da Câmara entrará em contato pelo e-mail informado."},
-    midiakit:{k:"Mídia kit",t:"Receber o mídia kit",d:"Receba por e-mail o mídia kit com as cotas, os espaços e os formatos de patrocínio do ecossistema da Câmara.",btn:"Quero receber o mídia kit",ok:"Pedido recebido. A equipe da Câmara enviará o mídia kit para o e-mail informado."}
+    midiakit:{k:"Mídia kit",t:"Receber o mídia kit",d:"Faça um cadastro rápido e baixe o mídia kit com as cotas, os espaços e os formatos de patrocínio do ecossistema da Câmara.",btn:"Baixar o mídia kit",ok:"Cadastro recebido. O download do mídia kit vai começar. Se não começar, <a href=\"/patrocinio/midia-kit-camara-de-comercio-angola-brasil.pdf\" download>clique aqui</a>."}
   };
   const dlg=$("#lead"), lf=$("#lead-form");
   let leadKind="patrocinio";
@@ -516,9 +516,11 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
     if(bad){ note.textContent=bad.type==="checkbox"?"Marque a autorização para continuar.":"Preencha os campos obrigatórios com um e-mail válido."; bad.focus(); return; }
     const d=formData(lf); d.oferta=leadKind==="midiakit"?"Mídia kit de patrocínio":"Patrocínio"+(d.cota?" — cota "+d.cota:""); d.consentimento="sim";
     note.textContent="Enviando…";
-    const r=await sendLead(d);
+    /* mídia kit: sem webhook configurado, não abre o e-mail do visitante; só libera o download */
+    const r=(leadKind==="midiakit"&&!CONFIG.LEADS.webhook)?"skip":await sendLead(d);
     lf.classList.add("lead-done");
-    note.textContent=r==="none"?"Canal de envio em configuração.":LEAD[leadKind].ok;
+    if(leadKind==="midiakit"){ note.innerHTML=LEAD.midiakit.ok; const a=document.createElement("a"); a.href="/patrocinio/midia-kit-camara-de-comercio-angola-brasil.pdf"; a.download=""; document.body.appendChild(a); a.click(); a.remove(); }
+    else note.textContent=r==="none"?"Canal de envio em configuração.":LEAD[leadKind].ok;
   });
 
   /* faixa de relacionamento (newsletter) */
