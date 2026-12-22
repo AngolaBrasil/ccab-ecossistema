@@ -465,7 +465,7 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
      Brevo, Google Apps Script/Planilha). Cada envio é um JSON com os campos do formulário, a oferta,
      a página, os parâmetros UTM e uma qualificação (alta, média, baixa).
      Enquanto "webhook" estiver vazio, o envio abre o e-mail do visitante endereçado ao e-mail acima. */
-  LEADS: { webhook: "" },
+  LEADS: { webhook: "/api/lead.php" },
   LINKS_LEAD: { diagnostico: "https://clean-sienna-hyena-18.hostingersite.com/estrutura-360/" },
   };
   /* ---------- Captação de leads: envio único para CRM/webhook ---------- */
@@ -478,7 +478,7 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
   async function sendLead(d){
     const payload=Object.assign({},d,{pagina:location.href,enviado_em:new Date().toISOString(),qualificacao:score(d)},UTM);
     if(CONFIG.LEADS.webhook){
-      try{ await fetch(CONFIG.LEADS.webhook,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}); return "ok"; }
+      try{ const r=await fetch(CONFIG.LEADS.webhook,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}); if(r.ok) return "ok"; }
       catch(_){ /* se a rede falhar, cai no e-mail */ }
     }
     if(CONFIG.CONTACT.email){

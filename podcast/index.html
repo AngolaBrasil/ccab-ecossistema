@@ -2207,8 +2207,8 @@ window.AN_UI = {
 window.AN_PODCAST = {
   settings: {
     reviewMode: false,         // true mostra espaços reservados e avisos de pendência; false esconde seções sem conteúdo
-    newsletterEndpoint: "",   // endereço do serviço que recebe o cadastro de e-mail (vazio = modo demonstração, nada é enviado)
-    suggestEndpoint: "",      // endereço do serviço que recebe sugestões de tema (vazio = modo demonstração)
+    newsletterEndpoint: "/api/lead.php",   // endereço do serviço que recebe o cadastro de e-mail (vazio = modo demonstração, nada é enviado)
+    suggestEndpoint: "/api/lead.php",      // endereço do serviço que recebe sugestões de tema (vazio = modo demonstração)
     /* Próxima RODA DE NEGRÓCIOS: só aparece com data confirmada. Exemplo do formato (não preencha sem confirmação):
        live: { title: "", description: "", date: "2026-11-10T19:00:00-03:00", url: "" } */
     live: null,

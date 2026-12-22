@@ -826,8 +826,11 @@
     var assunto='CAMINTER — '+v('cm-tipo')+' — '+v('cm-nome');
     var corpo='Nome: '+v('cm-nome')+'\nEmpresa: '+(v('cm-empresa')||'—')+'\nE-mail: '+v('cm-email')+
       '\nTelefone: '+v('cm-tel')+'\nPaís: '+v('cm-pais')+'\nInteresse: '+v('cm-tipo')+'\n\nMensagem:\n'+v('cm-msg');
-    window.location.href='mailto:'+CM_EMAIL+'?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(corpo);
-    ok.classList.add('is-visible');
+    var payload={assunto:'CAMINTER',nome:v('cm-nome'),empresa:v('cm-empresa'),email:v('cm-email'),telefone:v('cm-tel'),pais:v('cm-pais'),interesse:v('cm-tipo'),mensagem:v('cm-msg'),pagina:location.href};
+    var mail=function(){ window.location.href='mailto:'+CM_EMAIL+'?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(corpo); };
+    fetch('/api/lead.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){ if(!r.ok) throw 0; ok.classList.add('is-visible'); form.reset(); })
+      .catch(function(){ mail(); ok.classList.add('is-visible'); });
   });
 
   /* ---------- Capítulo ativo na navegação lateral ---------- */
