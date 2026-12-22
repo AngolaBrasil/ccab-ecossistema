@@ -311,6 +311,23 @@ body{background:var(--bg)!important}
 .hero-stats dt{font:700 28px/1 var(--font-display)}
 .hero-stats dd{margin:6px 0 0;font-size:12.5px;color:#97A3C6}
 .corridor{width:100%;max-width:480px;justify-self:center}
+.hero-pick{justify-self:center;width:100%;max-width:470px;padding:22px;border:1px solid rgba(245,183,59,.35);border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.hp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.hp-k{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#f5b73b}
+.hp-live{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:#C9D2EC}
+.hp-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#3ccf7a;box-shadow:0 0 0 4px rgba(60,207,122,.18)}
+.hp-list{display:grid;gap:10px}
+.hp-item{display:grid;grid-template-columns:86px 1fr auto;gap:14px;align-items:center;width:100%;padding:8px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(5,13,51,.55);color:inherit;text-align:left;cursor:pointer;font:inherit;transition:border-color .25s,transform .25s}
+.hp-item:hover,.hp-item:focus-visible{border-color:#f5b73b;transform:translateX(3px)}
+.hp-item img{width:86px;height:62px;object-fit:cover;border-radius:8px}
+.hp-item small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#f5b73b;margin-bottom:3px}
+.hp-item b{display:block;font-size:14.5px;line-height:1.3;color:#fff;font-weight:600}
+.hp-item i{display:block;font-style:normal;font-size:12px;color:#AEB8D6;margin-top:3px}
+.hp-item .go{color:#f5b73b;font-size:18px;padding-right:6px}
+.hp-all{margin-top:14px;width:100%;padding:12px;border:0;border-radius:10px;background:#f5b73b;color:#081445;font:inherit;font-weight:700;font-size:13.5px;letter-spacing:.04em;cursor:pointer}
+.hp-all:hover{background:#FAC555}
+@media (max-width:900px){.hero-pick{max-width:none;margin-top:10px}}
+
 .cor-flow{animation:corflow 6s linear infinite}
 @keyframes corflow{to{stroke-dashoffset:-80}}
 @media (prefers-reduced-motion:reduce){.cor-flow{animation:none}}
@@ -413,16 +430,11 @@ body{background:var(--bg)!important}
           <div><dt id="stat-cursos">26</dt><dd>cursos em mentoria online</dd></div>
         </dl>
       </div>
-      <svg class="corridor" viewBox="0 0 440 300" role="img" aria-label="Corredor de negócios entre Brasil e Angola">
-        <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,.08)"/></pattern></defs>
-        <ellipse cx="220" cy="160" rx="210" ry="105" fill="url(#dots)" stroke="rgba(255,255,255,.07)"/>
-        <ellipse cx="220" cy="160" rx="150" ry="70" fill="none" stroke="rgba(255,255,255,.05)"/>
-        <path d="M60 215 Q 150 60 230 62 Q 330 70 395 192" fill="none" stroke="rgba(245,183,59,.25)" stroke-width="1.2"/>
-        <path class="cor-flow" d="M60 215 Q 150 60 230 62 Q 330 70 395 192" fill="none" stroke="#F5B73B" stroke-width="1.6" stroke-dasharray="2 6" stroke-linecap="round"/>
-        <g fill="#F5B73B"><circle cx="60" cy="215" r="5"/><circle cx="230" cy="62" r="4"/><circle cx="395" cy="192" r="5"/></g>
-        <g fill="none" stroke="rgba(245,183,59,.5)"><circle cx="60" cy="215" r="12"/><circle cx="230" cy="62" r="9"/><circle cx="395" cy="192" r="12"/></g>
-        <g font-family="Archivo, sans-serif" font-size="11" letter-spacing="3" fill="#C9D2EC"><text x="60" y="250" text-anchor="middle">BRASIL</text><text x="395" y="228" text-anchor="middle">ANGOLA</text><text x="230" y="36" text-anchor="middle" fill="#F5B73B">CORREDOR DE NEGÓCIOS</text></g>
-      </svg>
+      <aside class="hero-pick" aria-labelledby="hp-t">
+        <div class="hp-head"><span class="hp-k" id="hp-t">Em destaque agora</span><span class="hp-live">Inscrições abertas</span></div>
+        <div class="hp-list" id="hero-pick"></div>
+        <button type="button" class="hp-all" data-go="cursos">Ver todos os cursos e trilhas →</button>
+      </aside>
     </div>
   </section>
 
@@ -486,7 +498,6 @@ body{background:var(--bg)!important}
         <details><summary>Como agendar uma mentoria?</summary><div><p>Escreva para a agência da Câmara de Comércio Angola Brasil e informe o nome do curso que você quer fazer.</p><div class="mail"><code>agencia@angolabrasil.org.br</code><button type="button" class="btn soft" data-copy>Copiar e-mail</button></div></div></details>
         <details><summary>Quem pode participar?</summary><div><p>Empresas associadas à Câmara de Comércio Angola Brasil, empreendedores, gestores e equipes comerciais de Angola e do Brasil, profissionais de marketing, TI e atendimento, e lideranças de ONGs, associações e projetos sociais.</p></div></details>
         <details><summary>Os horários consideram Angola e Brasil?</summary><div><p>Sim. O cronograma é combinado com você, levando em conta o fuso horário de Angola e do Brasil.</p></div></details>
-        <details><summary>Preciso criar uma conta para participar?</summary><div><p>Os botões Entrar e Criar Conta estão em modo de demonstração: o cadastro ainda não está ativo. Por enquanto, o agendamento é feito por e-mail com a agência.</p></div></details>
       </div>
     </section>
   </div>
@@ -502,7 +513,7 @@ body{background:var(--bg)!important}
   </div>
   <div class="legal"><div class="wrap">
     <span>Academia da Câmara de Comércio Angola Brasil · 2025/2026</span>
-    <span>Agência: <code>agencia@angolabrasil.org.br</code></span>
+    <span>Agência: <code>agencia@angolabrasil.org.br</code> · <a href="https://clean-sienna-hyena-18.hostingersite.com/privacidade/">Política de Privacidade</a></span>
   </div></div>
 </footer>
 
@@ -634,6 +645,8 @@ body{background:var(--bg)!important}
   }
   function featuredCard(f){ return catalogCard(ALL.filter(function(c){return c.id===f.id;})[0]); }
 
+  function renderHeroPick(){ var el=document.getElementById("hero-pick"); if(!el) return;
+    el.innerHTML = FEATURED.slice(0,3).map(function(f){ return '<button type="button" class="hp-item" data-open="'+f.id+'"><img src="'+IMGS[f.img]+'" alt=""><span><small>'+esc(f.tag)+'</small><b>'+esc(f.title)+'</b><i>Mentoria online · '+esc(f.hours)+' · '+esc(f.level)+'</i></span><span class="go" aria-hidden="true">→</span></button>'; }).join(""); }
   function renderFeatured(){ document.getElementById("featured").innerHTML = FEATURED.map(featuredCard).join(""); }
 
   function renderChips(){
@@ -823,7 +836,11 @@ body{background:var(--bg)!important}
   var f2=document.getElementById("search2"), q2=document.getElementById("q2");
   if(f2){ f2.addEventListener("submit",function(e){ e.preventDefault(); state.q=q2.value; renderCatalog(); });
           q2.addEventListener("input",function(){ state.q=q2.value; renderCatalog(); }); }
-  renderFeatured(); renderChips(); renderCatalog(); renderTiles(); renderEvents(); spy();
+  renderFeatured(); renderHeroPick(); renderChips(); renderCatalog(); renderTiles(); renderEvents(); spy();
+  /* links vindos da página inicial: #curso-f1 abre o curso, #catalogo vai ao catálogo */
+  (function(){ var h=location.hash.slice(1); if(!h) return;
+    if(h.indexOf("curso-")===0){ var id=h.slice(6); if(ALL.some(function(c){return c.id===id;})) setTimeout(function(){ openCourse(id); },300); }
+    else if(h==="catalogo") setTimeout(function(){ go("cursos"); },300); })();
 })();
 </script>
 
