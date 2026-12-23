@@ -456,6 +456,14 @@ html,body{overflow-x:clip!important}
 #parceiros .pt-label::after{background:linear-gradient(90deg,rgba(122,82,0,.35),transparent)}
 #parceiros .pt-card:not(.pt-card--dark){background:#fff;border:1px solid rgba(32,37,43,.12);box-shadow:0 14px 30px -24px rgba(8,20,69,.35)}
 #parceiros .pt-card:hover{border-color:var(--gold);box-shadow:0 24px 40px -24px rgba(8,20,69,.45),0 0 0 4px rgba(245,183,59,.18)}
+
+/* Afro Negrócio: opções da órbita com mais contraste e efeito */
+.orbit .on-orbit{background:linear-gradient(160deg,#2C4AA0,#1B3383);border:1px solid rgba(250,197,85,.7);color:#fff;font-weight:600;box-shadow:0 8px 22px -10px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12)}
+.orbit .on-orbit::after{content:"";position:absolute;inset:-5px;border-radius:inherit;border:1px solid rgba(250,197,85,.45);opacity:0;animation:orb-ring 3.2s ease-out infinite;animation-delay:calc(var(--i) * .4s);pointer-events:none}
+@keyframes orb-ring{0%{opacity:.7;transform:scale(.92)}70%,100%{opacity:0;transform:scale(1.18)}}
+.orbit .on-orbit:hover{background:linear-gradient(110deg,var(--gold2),var(--gold));color:var(--navy);border-color:var(--gold2);box-shadow:0 0 0 6px rgba(245,183,59,.16),0 12px 30px -8px rgba(245,183,59,.75)}
+.orbit .on-orbit.is-on::after{animation:none;opacity:0}
+@media (prefers-reduced-motion:reduce){.orbit .on-orbit::after{animation:none}}
 /* Responsive stage */
 @media (max-width:900px){
   .stage{--blurmax:6px}
