@@ -449,6 +449,13 @@ html,body{overflow-x:clip!important}
 #eventos .ev article.feature:hover{border-color:rgba(245,183,59,.85);box-shadow:0 30px 60px -30px rgba(0,0,0,.75)}
 #eventos .ev-note{color:rgba(245,241,232,.78)}
 #eventos .ev-agenda{color:var(--gold2)}
+
+/* Parceiros no padrão claro de Oportunidades */
+#parceiros .kicker,#parceiros .pt-label{color:#7A5200}
+#parceiros .muted{color:#5b5f66}
+#parceiros .pt-label::after{background:linear-gradient(90deg,rgba(122,82,0,.35),transparent)}
+#parceiros .pt-card:not(.pt-card--dark){background:#fff;border:1px solid rgba(32,37,43,.12);box-shadow:0 14px 30px -24px rgba(8,20,69,.35)}
+#parceiros .pt-card:hover{border-color:var(--gold);box-shadow:0 24px 40px -24px rgba(8,20,69,.45),0 0 0 4px rgba(245,183,59,.18)}
 /* Responsive stage */
 @media (max-width:900px){
   .stage{--blurmax:6px}
@@ -1407,7 +1414,7 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
   </section>
 
   <!-- G · PARCEIROS -->
-  <section class="sec mid" id="parceiros" aria-labelledby="t-par">
+  <section class="sec light" id="parceiros" aria-labelledby="t-par">
     <div class="wrap">
       <div class="pt-head reveal">
         <div>
