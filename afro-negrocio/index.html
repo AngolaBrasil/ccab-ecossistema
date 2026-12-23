@@ -375,22 +375,6 @@ body[data-review="on"] .slot { display: grid; align-content: center; min-height:
 .pc-all { margin-top: 1.75rem; }
 
 
-/* Quem faz a agência */
-.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2rem);margin-top:2.2rem}
-.team-card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:#fff;border:1px solid rgba(15,27,78,.12);border-radius:10px;overflow:hidden;box-shadow:0 24px 50px -34px rgba(15,27,78,.45)}
-.team-card img{width:100%;height:100%;min-height:320px;object-fit:cover;object-position:center 30%}
-.team-body{display:flex;flex-direction:column;gap:.6rem;padding:clamp(1.2rem,2.4vw,1.8rem)}
-.team-body h3{margin:0;font-family:var(--font-display);font-weight:600;font-size:clamp(1.5rem,2.2vw,1.9rem);line-height:1.1;color:var(--ink)}
-.team-role{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep)}
-.team-tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:.2rem 0;padding:0}
-.team-tags a{display:inline-block;padding:.32rem .7rem;border:1px solid rgba(138,90,0,.4);border-radius:999px;font-size:.82rem;color:var(--ink);text-decoration:none;background:rgba(245,183,59,.12)}
-.team-tags a:hover{background:var(--gold);border-color:var(--gold)}
-.team-desc{margin:0;color:var(--muted-light);font-size:.98rem;line-height:1.55}
-.team-wa{margin-top:auto;align-self:flex-start}
-.team-mail{margin:1.6rem 0 0;color:var(--muted-light)}
-.team-mail a{color:var(--gold-deep);font-weight:600}
-@media (max-width:980px){.team-grid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:560px){.team-card{grid-template-columns:minmax(0,1fr)}.team-card img{min-height:0;aspect-ratio:4/4;height:auto}}
 </style>
 
 
@@ -533,36 +517,7 @@ body[data-review="on"] .slot { display: grid; align-content: center; min-height:
 </section>
 
 <!-- 2b. QUEM FAZ A AGÊNCIA -->
-<section class="section on-light" id="equipe" aria-labelledby="h-eq">
-  <div class="wrap">
-    <p class="eyebrow">Quem faz a agência</p>
-    <h2 class="h2 wide" id="h-eq">As pessoas por trás da Afro Negrócio.</h2>
-    <p class="lead">A agência é formada por diretores da Câmara de Comércio Angola Brasil, que acompanham cada projeto de perto.</p>
-    <div class="team-grid">
-      <article class="team-card">
-        <img src="/assets/c39ee59ab591c1.webp" alt="Everton Querido" width="600" height="750" loading="lazy" decoding="async">
-        <div class="team-body">
-          <h3>Everton Querido</h3>
-          <p class="team-role">Diretor de Marketing e CEO da Afro Negrócio</p>
-          <ul class="team-tags"><li><a href="#marketing">Marketing</a></li><li><a href="#tecnologia">Tecnologia</a></li><li><a href="/podcast/">Podcast Roda de Negrócios</a></li></ul>
-          <p class="team-desc">Lidera as frentes de marketing e tecnologia da agência e apresenta o podcast Roda de Negrócios.</p>
-          <a class="btn btn-primary team-wa" href="https://wa.me/5511988548103" target="_blank" rel="noopener" data-track="whatsapp-everton">Falar no WhatsApp</a>
-        </div>
-      </article>
-      <article class="team-card">
-        <img src="/assets/327699af417070.webp" alt="Priscila Reis" width="600" height="750" loading="lazy" decoding="async">
-        <div class="team-body">
-          <h3>Priscila Reis</h3>
-          <p class="team-role">Diretora de Eventos e Comunicação do Afro Negrócio</p>
-          <ul class="team-tags"><li><a href="#eventos-feiras">Eventos</a></li><li><a href="#eventos-feiras">Representação em feiras e eventos</a></li><li><a href="#comunicacao-relacionamento">Comunicação</a></li></ul>
-          <p class="team-desc">Cuida dos eventos, da representação de empresas em feiras e eventos e da comunicação da agência.</p>
-          <a class="btn btn-primary team-wa" href="https://wa.me/5511980161719" target="_blank" rel="noopener" data-track="whatsapp-priscila">Falar no WhatsApp</a>
-        </div>
-      </article>
-    </div>
-    <p class="team-mail">E-mail da agência: <a href="mailto:agencia@angolabrasil.org.br">agencia@angolabrasil.org.br</a></p>
-  </div>
-</section>
+
 
 <!-- 5. MÉTODO -->
 <section class="section on-graphite" id="metodo" aria-labelledby="h-met">
