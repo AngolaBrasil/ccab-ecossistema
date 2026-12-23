@@ -492,7 +492,7 @@ main.content{position:relative;z-index:2}
 .team-title{font-size:clamp(34px,4vw,56px)}
 .team-lead{margin:0;color:#4c5058}
 @media (min-width:1025px){.crew-num{left:50%;transform:translateX(-50%)}.crew-item.is-open .crew-num{left:18px;transform:none}}
-.crew-stage{container-type:inline-size;--g:10px;--n:10;--closed:.0667;--open:.40;--ez:cubic-bezier(.22,1,.36,1)}
+.crew-stage{container-type:inline-size;--g:10px;--n:9;--closed:.075;--open:.40;--ez:cubic-bezier(.22,1,.36,1)}
 .crew{display:flex;gap:var(--g);height:clamp(400px,42vw,560px);margin:0;padding:0;list-style:none}
 .crew-item{position:relative;flex:0 0 auto;width:calc((100% - (var(--n) - 1) * var(--g)) * var(--closed));height:100%;overflow:hidden;border-radius:10px;cursor:pointer;outline:none;
   background:linear-gradient(165deg,var(--g1),var(--g2));filter:brightness(.8);
@@ -527,10 +527,10 @@ main.content{position:relative;z-index:2}
 .crew-loc{display:block;margin-top:8px;font-size:13px;font-style:italic;color:rgba(245,241,232,.75)}
 .crew-num{font-size:18px}
 .crew-vert{font-size:11px;letter-spacing:.18em}
-@media (max-width:1024px){.team-head{grid-template-columns:1fr;align-items:start}.crew-stage{--g:8px;--closed:.0611;--open:.45}.crew-cap{padding:0 22px 24px}.crew-num{left:50%;transform:translateX(-50%)}.crew-item.is-open .crew-num{left:18px;transform:none}.crew-name{font-size:24px}}
+@media (max-width:1024px){.team-head{grid-template-columns:1fr;align-items:start}.crew-stage{--g:8px;--closed:.06875;--open:.45}.crew-cap{padding:0 22px 24px}.crew-num{left:50%;transform:translateX(-50%)}.crew-item.is-open .crew-num{left:18px;transform:none}.crew-name{font-size:24px}}
 /* Celular: a faixa fica vertical — anima a altura e a legenda usa a largura toda */
 @media (max-width:640px){
-  .crew-stage{--g:6px;--closed:.06;--open:.46}
+  .crew-stage{--g:6px;--closed:.0675;--open:.46}
   .crew{flex-direction:column;height:980px}
   .crew-item,.crew-item.is-open{width:100%}
   .crew-item{height:calc((100% - (var(--n) - 1) * var(--g)) * var(--closed));transition:height .62s var(--ez),filter .62s var(--ez)}
@@ -1259,15 +1259,6 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
             <span class="crew-num" aria-hidden="true">09</span>
             <span class="crew-vert" aria-hidden="true">Santiago Freire</span>
             <div class="crew-cap"><span class="crew-role">Diretor</span><h4 class="crew-name">Santiago Freire</h4><span class="crew-loc">Equador</span></div>
-          </li>
-          <li class="crew-item crew-cta" style="--g1:#2a4a6b;--g2:#0c2238;--i:9">
-            <a class="crew-link" href="#form" data-interest="associacao" aria-label="Faça parte da rede da Câmara: fale conosco">
-              <div class="crew-art blob" aria-hidden="true"></div>
-              <div class="crew-scrim" aria-hidden="true"></div>
-              <span class="crew-num" aria-hidden="true">+</span>
-              <span class="crew-vert" aria-hidden="true">Faça parte</span>
-              <div class="crew-cap"><span class="crew-role">Sua empresa aqui</span><h4 class="crew-name">Faça parte da nossa rede →</h4></div>
-            </a>
           </li>
         </ul>
       </div>
