@@ -494,6 +494,26 @@ html,body{overflow-x:clip!important}
 .orb-pop-x{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(8,20,69,.25);background:#fff;color:var(--navy);font-size:17px;line-height:1;cursor:pointer}
 .orb-pop-x:hover{background:var(--navy);color:#fff}
 .orbit.pop-open .core{filter:blur(2px) brightness(.7);transition:filter .3s}
+
+/* Academia em destaque no padrão claro */
+#academia.acad-hl{background:var(--ivory);color:var(--charcoal);border-block:0}
+#academia .kicker{color:#7A5200}
+#academia .h2{color:var(--charcoal)}
+#academia .acad-copy .h2 em{color:#A86F00}
+#academia .muted{color:#5b5f66}
+#academia .acad-facts li{color:#5b5f66}
+#academia .acad-facts b{color:#A86F00}
+#academia .link-u{color:#7A5200}
+#academia .acad-card{position:relative;overflow:hidden;isolation:isolate;background:#fff;border:1px solid rgba(32,37,43,.12);box-shadow:0 18px 36px -28px rgba(8,20,69,.4);transition:transform .35s var(--ease),border-color .35s,color .45s}
+#academia .acad-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,var(--midnight),var(--navy));transform:translateY(101%);transition:transform .55s var(--ease)}
+#academia .acad-card:hover::before,#academia .acad-card:focus-visible::before{transform:none}
+#academia .acad-card:hover,#academia .acad-card:focus-visible{border-color:var(--gold)}
+#academia .acad-card small{color:#7A5200;transition:color .45s}
+#academia .acad-card b{color:var(--navy);transition:color .45s}
+#academia .acad-card i{color:#5b5f66;transition:color .45s}
+#academia .acad-card:hover small{color:var(--gold2)}
+#academia .acad-card:hover b{color:var(--ivory)}
+#academia .acad-card:hover i{color:rgba(245,241,232,.75)}
 /* Responsive stage */
 @media (max-width:900px){
   .stage{--blurmax:6px}
@@ -1865,7 +1885,7 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
   </section>
 
   <!-- A2 · ACADEMIA EM DESTAQUE -->
-  <section class="sec acad-hl" id="academia" aria-labelledby="t-acad">
+  <section class="sec light acad-hl" id="academia" aria-labelledby="t-acad">
     <div class="wrap acad-in">
       <div class="acad-copy reveal">
         <span class="kicker">Academia da Câmara · Inscrições abertas</span>
