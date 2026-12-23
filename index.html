@@ -710,8 +710,9 @@ main.content{position:relative;z-index:2}
 .news h2{margin:8px 0 6px;font-family:var(--serif);font-weight:500;font-size:clamp(26px,2.6vw,36px);line-height:1.1}
 .news p{margin:0;color:rgba(245,241,232,.75);font-size:15px}
 .news-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
-.news-f input[type=text],.news-f input[type=email]{width:100%;font:inherit;font-size:15px;color:var(--ivory);background:rgba(255,255,255,.05);border:1px solid rgba(245,183,59,.35);border-radius:3px;padding:13px 14px}
-.news-f input:focus{outline:none;border-color:var(--gold2)}
+.news-f input[type=text],.news-f input[type=email]{width:100%;font:inherit;font-size:15px;color:var(--navy);background:#fff;border:1px solid rgba(245,183,59,.55);border-radius:3px;padding:13px 14px;transition:border-color .3s,box-shadow .3s}
+.news-f input[type=text]::placeholder,.news-f input[type=email]::placeholder{color:#6B7290}
+.news-f input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,183,59,.25)}
 .news-f .btn{padding:14px 22px}
 .news-ok{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:8px;font-size:12.5px;color:rgba(245,241,232,.7)}
 .news-ok input{accent-color:var(--gold);margin-top:2px}
