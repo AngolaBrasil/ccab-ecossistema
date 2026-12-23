@@ -1720,7 +1720,7 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
     self.next = function(a){ go(idx + 1, a); };
     self.prev = function(a){ go(idx - 1, a); };
 
-    function canRun(){ return !reduce && n > 1 && active() && !hover && !focus && visible && !document.hidden; }
+    function canRun(){ return n > 1 && active() && !focus && visible && !document.hidden && !(zoom && zoom.open); }
     function sync(){
       if (canRun()) { if (!timer) timer = setInterval(function(){ self.next(false); }, INTERVALO_MS); }
       else if (timer) { clearInterval(timer); timer = null; }
