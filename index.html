@@ -424,6 +424,15 @@ html,body{overflow-x:clip!important}
 #materiais .mat p{color:#4A5578}
 #materiais .mat li{color:#2E3550}
 #materiais .mat-more,#materiais .mat-all .link-u{color:#7A5200}
+#materiais .mat{position:relative;overflow:hidden;isolation:isolate;transition:color .45s var(--ease),border-color .45s,box-shadow .45s}
+#materiais .mat::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,var(--midnight),var(--navy));transform:translateY(101%);transition:transform .55s var(--ease)}
+#materiais .mat:hover::before,#materiais .mat:focus-within::before{transform:none}
+#materiais .mat:hover,#materiais .mat:focus-within{border-color:var(--gold)}
+#materiais .mat:hover h3,#materiais .mat:focus-within h3{color:var(--ivory)}
+#materiais .mat:hover p,#materiais .mat:focus-within p{color:rgba(245,241,232,.85)}
+#materiais .mat:hover li,#materiais .mat:focus-within li{color:rgba(245,241,232,.9)}
+#materiais .mat:hover .mat-tag,#materiais .mat:focus-within .mat-tag,#materiais .mat:hover .mat-more,#materiais .mat:focus-within .mat-more{color:var(--gold2)}
+#materiais .mat h3,#materiais .mat p,#materiais .mat li,#materiais .mat-tag,#materiais .mat-more{transition:color .45s var(--ease)}
 /* Responsive stage */
 @media (max-width:900px){
   .stage{--blurmax:6px}
