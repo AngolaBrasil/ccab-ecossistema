@@ -441,6 +441,12 @@ html,body{overflow-x:clip!important}
 #eventos .ev h3{color:var(--ivory)}
 #eventos .ev p{color:rgba(245,241,232,.85)}
 #eventos .ev article.feature{border:1px solid rgba(245,183,59,.55);background:linear-gradient(200deg,rgba(8,20,69,.1),#081445 85%),radial-gradient(80% 60% at 70% 20%,#c8a45d66,transparent),linear-gradient(160deg,#1E3D93,#0B1B58)}
+#eventos .ev article{--rx:0deg;--ry:0deg;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s var(--ease),border-color .4s,background .4s,box-shadow .4s}
+#eventos .ev article:hover{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry))}
+#eventos .ev article::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
+#eventos .ev article:hover::after{transform:scaleX(1)}
+#eventos .ev article:not(.feature):hover{background:linear-gradient(165deg,#31509F,#22398A)}
+#eventos .ev article.feature:hover{border-color:rgba(245,183,59,.85);box-shadow:0 30px 60px -30px rgba(0,0,0,.75)}
 #eventos .ev-note{color:rgba(245,241,232,.78)}
 #eventos .ev-agenda{color:var(--gold2)}
 /* Responsive stage */
@@ -1382,16 +1388,16 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
         <h2 class="h2" id="t-ev">Onde relacionamentos se transformam em negócios.</h2>
       </div>
       <div class="ev">
-        <article class="feature reveal">
+        <article class="feature tilt reveal">
           <svg class="deco" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#FAC555"/><circle cx="50" cy="50" r="30" fill="none" stroke="#FAC555"/></svg>
           <span class="type">Fóruns empresariais</span>
           <h3>Lideranças dos dois países, uma mesma agenda.</h3>
           <p>Fóruns que reúnem empresas, investidores e instituições para debater oportunidades, setores estratégicos e caminhos de cooperação.</p>
         </article>
-        <article class="reveal" style="--d:.05s"><span class="type">Missões internacionais</span><h3>Agendas de negócios no destino.</h3><p>Visitas técnicas e encontros comerciais em Angola e no Brasil.</p></article>
-        <article class="reveal" style="--d:.1s"><span class="type">Networking</span><h3>Encontros entre associados.</h3><p>Ambientes pensados para conexões qualificadas.</p></article>
-        <article class="reveal" style="--d:.05s"><span class="type">Reuniões institucionais</span><h3>Diálogo com governos e instituições.</h3><p>Articulação institucional em favor do ambiente de negócios.</p></article>
-        <article class="reveal" style="--d:.1s"><span class="type">Webinars e conferências</span><h3>Conhecimento sobre os mercados.</h3><p>Conteúdos sobre setores, regulação e oportunidades.</p></article>
+        <article class="tilt reveal" style="--d:.05s"><span class="type">Missões internacionais</span><h3>Agendas de negócios no destino.</h3><p>Visitas técnicas e encontros comerciais em Angola e no Brasil.</p></article>
+        <article class="tilt reveal" style="--d:.1s"><span class="type">Networking</span><h3>Encontros entre associados.</h3><p>Ambientes pensados para conexões qualificadas.</p></article>
+        <article class="tilt reveal" style="--d:.05s"><span class="type">Reuniões institucionais</span><h3>Diálogo com governos e instituições.</h3><p>Articulação institucional em favor do ambiente de negócios.</p></article>
+        <article class="tilt reveal" style="--d:.1s"><span class="type">Webinars e conferências</span><h3>Conhecimento sobre os mercados.</h3><p>Conteúdos sobre setores, regulação e oportunidades.</p></article>
       </div>
       <div class="ev-note reveal">
         <span>Receba por e-mail a agenda de eventos, missões e rodadas de negócios da Câmara.</span>
