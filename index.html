@@ -102,7 +102,9 @@ button{font:inherit;cursor:pointer}
 .menu{display:flex;gap:clamp(14px,2vw,30px);list-style:none;margin:0;padding:0}
 .menu a{position:relative;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:6px 0;color:rgba(245,241,232,.88);transition:color .3s}
 .menu a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--brand);transform:scaleX(0);transition:transform .35s var(--ease)}
-.menu a:hover,.menu a.on{color:var(--white)}
+.menu a:hover{color:var(--white)}
+.menu a.on,.menu-sub.on{color:var(--gold2)!important}
+.menu-sub.on{box-shadow:inset 0 -2px 0 var(--gold)}
 .menu a:hover::after,.menu a.on::after{transform:scaleX(1)}
 .nav .btn{padding:11px 22px}
 html,body{overflow-x:clip!important}
@@ -911,12 +913,12 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
       <ul class="menu">
         <li><a href="#sobre" data-spy="sobre">Sobre a Câmara</a></li>
         <li><a href="#servicos" data-spy="servicos">Serviços</a></li>
-        <li><a href="#oportunidades" data-spy="oportunidades">Oportunidades</a></li>
+        <li><a href="#oportunidades" data-spy="oportunidades materiais">Oportunidades</a></li>
         <li><a href="#eventos" data-spy="eventos">Eventos</a></li>
-        <li><a href="#parceiros" data-spy="parceiros">Parceiros</a></li>
-        <li><a href="https://clean-sienna-hyena-18.hostingersite.com/afro-negrocio/">Agência</a></li>
-        <li><a class="menu-hl" href="https://clean-sienna-hyena-18.hostingersite.com/academia/">Academia</a></li>
-        <li class="has-sub"><button type="button" class="menu-sub" aria-expanded="false" aria-controls="sub-eco">Ecossistema <span aria-hidden="true">▾</span></button><ul class="sub" id="sub-eco"><li><a href="https://clean-sienna-hyena-18.hostingersite.com/afro-negrocio/"><b>Afro Negrócio</b><small>Agência de marketing e negócios</small></a></li><li><a href="https://clean-sienna-hyena-18.hostingersite.com/podcast/"><b>Roda de Negrócios</b><small>Podcast Brasil × Angola</small></a></li><li><a href="https://clean-sienna-hyena-18.hostingersite.com/estrutura-360/"><b>ESTRUTURA 360°</b><small>Diagnóstico empresarial</small></a></li><li><a href="https://clean-sienna-hyena-18.hostingersite.com/academia/"><b>Academia</b><small>Cursos e mentorias</small></a></li><li><a href="https://clean-sienna-hyena-18.hostingersite.com/caminter/"><b>CAMINTER</b><small>Arbitragem e mediação</small></a></li><li><a href="https://clean-sienna-hyena-18.hostingersite.com/conteudos/"><b>Conteúdos e guias</b><small>Radar, guias e masterclass</small></a></li><li><a href="https://clean-sienna-hyena-18.hostingersite.com/patrocinio/"><b>Patrocínio e cotas</b><small>Podcast, mídia e eventos</small></a></li></ul></li>
+        <li><a href="#parceiros" data-spy="parceiros anuncie">Parceiros</a></li>
+        <li><a href="https://clean-sienna-hyena-18.hostingersite.com/afro-negrocio/" data-spy="afro">Agência</a></li>
+        <li><a class="menu-hl" href="https://clean-sienna-hyena-18.hostingersite.com/academia/" data-spy="academia">Academia</a></li>
+        <li class="has-sub"><button type="button" class="menu-sub" data-spy="rede" aria-expanded="false" aria-controls="sub-eco">Ecossistema <span aria-hidden="true">▾</span></button><ul class="sub" id="sub-eco"><li><a href="https://clean-sienna-hyena-18.hostingersite.com/afro-negrocio/"><b>Afro Negrócio</b><small>Agência de marketing e negócios</small></a></li><li><a href="https://clean-sienna-hyena-18.hostingersite.com/podcast/"><b>Roda de Negrócios</b><small>Podcast Brasil × Angola</small></a></li><li><a href="https://clean-sienna-hyena-18.hostingersite.com/estrutura-360/"><b>ESTRUTURA 360°</b><small>Diagnóstico empresarial</small></a></li><li><a href="https://clean-sienna-hyena-18.hostingersite.com/academia/"><b>Academia</b><small>Cursos e mentorias</small></a></li><li><a href="https://clean-sienna-hyena-18.hostingersite.com/caminter/"><b>CAMINTER</b><small>Arbitragem e mediação</small></a></li><li><a href="https://clean-sienna-hyena-18.hostingersite.com/conteudos/"><b>Conteúdos e guias</b><small>Radar, guias e masterclass</small></a></li><li><a href="https://clean-sienna-hyena-18.hostingersite.com/patrocinio/"><b>Patrocínio e cotas</b><small>Podcast, mídia e eventos</small></a></li></ul></li>
         <li><a href="#form" data-spy="contato">Contato</a></li>
       </ul>
     </nav>
@@ -2449,9 +2451,9 @@ const CONFIG = {
   if("IntersectionObserver" in window){
     const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }),{rootMargin:"0px 0px -10% 0px",threshold:.12});
     $$(".reveal").forEach(el=>io.observe(el));
-    const links=$$(".menu a");
-    const spy=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ links.forEach(l=>l.classList.toggle("on",l.dataset.spy===en.target.id)); } }),{rootMargin:"-45% 0px -50% 0px"});
-    ["inicio","sobre","servicos","oportunidades","eventos","parceiros","contato"].forEach(id=>{ const s=document.getElementById(id); if(s) spy.observe(s); });
+    const links=$$(".menu [data-spy]");
+    const spy=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ links.forEach(l=>l.classList.toggle("on",(l.dataset.spy||"").split(" ").includes(en.target.id))); } }),{rootMargin:"-45% 0px -50% 0px"});
+    ["inicio","sobre","servicos","oportunidades","materiais","eventos","parceiros","anuncie","afro","academia","rede","contato"].forEach(id=>{ const s=document.getElementById(id); if(s) spy.observe(s); });
   } else $$(".reveal").forEach(el=>el.classList.add("in"));
 
   /* ---------- Magnetic buttons + card tilt ---------- */
