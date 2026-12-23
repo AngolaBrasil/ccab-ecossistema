@@ -703,29 +703,29 @@ main.content{position:relative;z-index:2}
 
 
 /* Popup: Conheça nosso ecossistema */
-.eco-pop{width:min(880px,calc(100vw - 28px));max-height:calc(100vh - 28px);padding:0;border:1px solid rgba(245,183,59,.5);border-radius:18px;background:linear-gradient(180deg,#0B1B58,#081445);color:var(--ivory);box-shadow:0 40px 90px -30px rgba(0,0,0,.85);overflow:auto}
-.eco-pop::backdrop{background:rgba(3,8,30,.72);backdrop-filter:blur(4px)}
-.eco-pop[open]{animation:ep-in .5s var(--ease) both}
-@keyframes ep-in{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
-.ep-art{position:relative;height:130px;overflow:hidden;border-bottom:1px solid rgba(245,183,59,.25)}
-.ep-art svg{position:absolute;inset:0;width:100%;height:100%}
-.ep-art img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:auto;background:#fff;border-radius:12px;padding:6px;box-shadow:0 14px 30px -12px rgba(0,0,0,.7)}
-.ep-x{position:absolute;top:12px;right:14px;z-index:2;width:38px;height:38px;border:1px solid rgba(245,241,232,.3);border-radius:50%;background:rgba(5,13,51,.6);color:var(--ivory);font-size:22px;line-height:1;cursor:pointer}
+.eco-pop{position:fixed;inset:auto 0 auto auto;top:96px;right:16px;left:auto;bottom:auto;margin:0;width:340px;max-width:calc(100vw - 24px);max-height:calc(100vh - 120px);padding:0;border:1px solid rgba(245,183,59,.5);border-radius:14px;background:linear-gradient(180deg,#0B1B58,#081445);color:var(--ivory);box-shadow:0 30px 70px -25px rgba(0,0,0,.85);overflow:auto;z-index:90}
+.eco-pop[open]{animation:ep-in .6s var(--ease) both}
+.eco-pop.ep-out{animation:ep-out .5s var(--ease) both}
+@keyframes ep-in{from{opacity:0;transform:translateX(110%)}to{opacity:1;transform:none}}
+@keyframes ep-out{to{opacity:0;transform:translateX(110%)}}
+.ep-art{display:none}
+.ep-x{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;border:1px solid rgba(245,241,232,.3);border-radius:50%;background:rgba(5,13,51,.6);color:var(--ivory);font-size:18px;line-height:1;cursor:pointer}
 .ep-x:hover{border-color:var(--gold);color:var(--gold2)}
-.ep-in{padding:clamp(22px,3vw,34px)}
-.ep-in h2{margin:10px 0 8px;font-family:var(--serif);font-weight:500;font-size:clamp(32px,4vw,48px);line-height:1.05}
+.ep-in{padding:18px 18px 16px}
+.ep-in .kicker{font-size:10px;letter-spacing:.2em;padding-right:34px}
+.ep-in h2{margin:6px 0 4px;font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.1}
 .ep-in h2 em{color:var(--gold2)}
-.ep-sub{margin:0 0 22px;color:rgba(245,241,232,.75);font-size:15.5px}
-.ep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.ep-card{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:14px 16px;border:1px solid rgba(245,183,59,.22);border-radius:12px;background:rgba(255,255,255,.04);color:inherit;text-decoration:none;transition:border-color .3s,transform .3s}
-.ep-card:hover,.ep-card:focus-visible{border-color:var(--gold);transform:translateY(-2px)}
-.ep-card:last-child:nth-child(odd){grid-column:1/-1}
-.ep-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(245,183,59,.14);color:var(--gold2)}
-.ep-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ep-card b{display:block;font-size:16px;font-weight:700;margin-bottom:3px}
-.ep-card i{display:block;font-style:normal;font-size:13.5px;line-height:1.45;color:rgba(245,241,232,.72)}
-.ep-foot{display:flex;justify-content:flex-end;margin-top:22px}
-@media (max-width:640px){.ep-grid{grid-template-columns:minmax(0,1fr)}.ep-art{height:100px}.ep-art img{width:64px}}
+.ep-sub{margin:0 0 12px;color:rgba(245,241,232,.72);font-size:12.5px;line-height:1.45}
+.ep-grid{display:grid;gap:6px}
+.ep-card{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;padding:8px 10px;border:1px solid rgba(245,183,59,.18);border-radius:9px;background:rgba(255,255,255,.04);color:inherit;text-decoration:none;transition:border-color .3s,transform .3s}
+.ep-card:hover,.ep-card:focus-visible{border-color:var(--gold);transform:translateX(-3px)}
+.ep-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(245,183,59,.14);color:var(--gold2)}
+.ep-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ep-card b{display:block;font-size:13.5px;font-weight:700}
+.ep-card i{display:block;font-style:normal;font-size:11.5px;line-height:1.35;color:rgba(245,241,232,.66)}
+.ep-foot{display:none}
+.ep-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform-origin:left;opacity:.8}
+@media (max-width:640px){.eco-pop{top:auto;bottom:12px;right:12px;width:calc(100vw - 24px);max-height:52vh}.ep-card i,.ep-in .kicker{display:none}.ep-in h2{font-size:22px;padding-right:34px}.ep-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ep-card{padding:7px 8px}.ep-card b{font-size:12.5px}}
 /* Academia em destaque */
 .menu .menu-hl{color:var(--gold2)!important;font-weight:700}
 .acad-hl{background:radial-gradient(60% 80% at 100% 0%,rgba(245,183,59,.18),transparent 60%),linear-gradient(180deg,#0B1B58,#081445);border-block:1px solid rgba(245,183,59,.3)}
@@ -2660,6 +2660,7 @@ const CONFIG = {
   <div class="ep-art" aria-hidden="true"><svg viewBox="0 0 600 160" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="epg" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#F5B73B" stop-opacity=".35"/><stop offset="1" stop-color="#F5B73B" stop-opacity="0"/></radialGradient></defs><rect width="600" height="160" fill="url(#epg)"/><g fill="none" stroke="#F5B73B" stroke-opacity=".35"><ellipse cx="300" cy="190" rx="260" ry="120"/><ellipse cx="300" cy="190" rx="190" ry="85"/><ellipse cx="300" cy="190" rx="120" ry="52"/></g><path d="M110 120 Q300 -10 490 110" fill="none" stroke="#FAC555" stroke-width="1.6" stroke-dasharray="3 7"/><g fill="#FAC555"><circle cx="110" cy="120" r="5"/><circle cx="490" cy="110" r="5"/><circle cx="300" cy="56" r="4"/></g></svg>
     <img src="/assets/46325cc1311826.png" alt="" width="440" height="404"></div>
   <button type="button" class="ep-x" aria-label="Fechar" data-ep-close>×</button>
+  <span class="ep-bar" aria-hidden="true"></span>
   <div class="ep-in">
     <span class="kicker">Câmara de Comércio Angola Brasil</span>
     <h2 id="ep-t">Conheça nosso <em>ecossistema.</em></h2>
@@ -2669,15 +2670,21 @@ const CONFIG = {
   </div>
 </dialog>
 <script>
-/* Popup "Conheça nosso ecossistema": abre uma vez por visita, ao entrar na página inicial */
-(function(){ var d=document.getElementById("eco-pop"); if(!d||!d.showModal) return;
+/* Popup "Conheça nosso ecossistema": painel pequeno na margem direita, sem bloquear a página.
+   Entra 10 s depois de abrir o site e sai sozinho aos 40 s (pausa enquanto o mouse está em cima). Uma vez por visita. */
+(function(){ var d=document.getElementById("eco-pop"); if(!d||!d.show) return;
   var seen=false; try{ seen=sessionStorage.getItem("ccab-eco-pop")==="1"; }catch(e){}
   if(seen || /[?&]nopop/.test(location.search)) return;
-  function close(){ d.close(); }
-  d.addEventListener("click",function(e){ if(e.target===d || e.target.closest("[data-ep-close]")) close(); });
-  d.addEventListener("close",function(){ try{ sessionStorage.setItem("ccab-eco-pop","1"); }catch(e){} });
-  d.querySelectorAll(".ep-card").forEach(function(a){ a.addEventListener("click",function(){ try{ sessionStorage.setItem("ccab-eco-pop","1"); }catch(e){} }); });
-  setTimeout(function(){ if(!document.querySelector("dialog[open]")) d.showModal(); },1400);
+  var IN=10000, OUT=40000, left=OUT-IN, t0=0, timer=null, bar=d.querySelector(".ep-bar");
+  function mark(){ try{ sessionStorage.setItem("ccab-eco-pop","1"); }catch(e){} }
+  function close(){ if(!d.open) return; clearTimeout(timer); d.classList.add("ep-out"); setTimeout(function(){ d.close(); d.classList.remove("ep-out"); },480); mark(); }
+  function run(){ t0=Date.now(); timer=setTimeout(close,left); if(bar){ bar.style.transition="none"; bar.style.transform="scaleX("+(left/(OUT-IN))+")"; void bar.offsetWidth; bar.style.transition="transform "+left+"ms linear"; bar.style.transform="scaleX(0)"; } }
+  function pause(){ clearTimeout(timer); left=Math.max(1500,left-(Date.now()-t0)); if(bar){ var k=getComputedStyle(bar).transform; bar.style.transition="none"; bar.style.transform=k; } }
+  d.addEventListener("click",function(e){ if(e.target.closest("[data-ep-close]")) close(); });
+  d.addEventListener("mouseenter",pause); d.addEventListener("mouseleave",run);
+  d.addEventListener("keydown",function(e){ if(e.key==="Escape") close(); });
+  d.querySelectorAll(".ep-card").forEach(function(a){ a.addEventListener("click",mark); });
+  setTimeout(function(){ d.show(); run(); },IN);
 })();
 </script>
 </body>
