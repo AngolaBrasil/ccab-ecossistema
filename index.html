@@ -466,6 +466,19 @@ html,body{overflow-x:clip!important}
 .orbit .on-orbit:hover{background:linear-gradient(110deg,var(--gold2),var(--gold));color:var(--navy);border-color:var(--gold2);box-shadow:0 0 0 6px rgba(245,183,59,.16),0 12px 30px -8px rgba(245,183,59,.75)}
 .orbit .on-orbit.is-on::after{animation:none;opacity:0}
 @media (prefers-reduced-motion:reduce){.orbit .on-orbit::after{animation:none}}
+
+/* Agência: área da órbita com efeito de globo, como o da abertura */
+.orbit .orb-globe{position:absolute;left:50%;top:50%;width:calc(var(--R) * 2 + 70px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 34% 28%,rgba(90,130,235,.42),rgba(26,58,154,.55) 32%,rgba(13,33,103,.9) 58%,#071240 78%);
+  box-shadow:inset -40px -50px 90px rgba(3,8,30,.8),inset 24px 24px 70px rgba(140,175,255,.14),0 0 90px rgba(70,110,230,.35),0 0 0 1px rgba(160,190,255,.2)}
+.orbit .orb-globe::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(rgba(255,255,255,.16) 1.1px,transparent 1.7px) 0 0/16px 16px;
+  -webkit-mask-image:radial-gradient(circle at 45% 40%,#000 30%,transparent 72%);mask-image:radial-gradient(circle at 45% 40%,#000 30%,transparent 72%);
+  animation:orb-globe-spin 60s linear infinite}
+.orbit .orb-globe::after{content:"";position:absolute;inset:-2px;border-radius:50%;background:radial-gradient(circle at 50% 50%,transparent 66%,rgba(120,160,255,.22) 70%,transparent 74%)}
+@keyframes orb-globe-spin{to{background-position:320px 0}}
+.orbit::before,.orbit::after{z-index:1}
+@media (prefers-reduced-motion:reduce){.orbit .orb-globe::before{animation:none}}
 /* Responsive stage */
 @media (max-width:900px){
   .stage{--blurmax:6px}
@@ -1810,7 +1823,7 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
         <p style="margin-top:34px"><a href="https://clean-sienna-hyena-18.hostingersite.com/afro-negrocio/" data-link="afro" class="btn btn-solid magnetic" target="_blank" rel="noopener">Conheça a Afro Negrócio <span class="arr">→</span></a></p>
       </div>
       <div class="reveal" style="--d:.15s">
-        <div class="orbit" id="orbit" role="group" aria-label="Áreas da metodologia ESTRUTURA 360°">
+        <div class="orbit" id="orbit" role="group" aria-label="Áreas da metodologia ESTRUTURA 360°"><div class="orb-globe" aria-hidden="true"></div>
           <svg class="orb-fx" viewBox="-100 -100 200 200" aria-hidden="true">
             <defs>
               <linearGradient id="beamG" x1="0" x2="1"><stop offset="0" stop-color="#FFE3A8" stop-opacity=".9"/><stop offset="1" stop-color="#F5B73B" stop-opacity=".15"/></linearGradient>
