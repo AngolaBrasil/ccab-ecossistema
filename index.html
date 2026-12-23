@@ -514,6 +514,17 @@ html,body{overflow-x:clip!important}
 #academia .acad-card:hover small{color:var(--gold2)}
 #academia .acad-card:hover b{color:var(--ivory)}
 #academia .acad-card:hover i{color:rgba(245,241,232,.75)}
+
+/* Academia: números em quadrados com efeito */
+#academia .acad-facts{gap:14px}
+#academia .acad-facts li{position:relative;overflow:hidden;isolation:isolate;min-width:112px;padding:16px 18px 14px;background:#fff;border:1px solid rgba(32,37,43,.12);border-radius:10px;box-shadow:0 16px 30px -26px rgba(8,20,69,.45);cursor:default;transition:transform .35s var(--ease),border-color .35s,color .45s}
+#academia .acad-facts li::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,var(--midnight),var(--navy));transform:translateY(101%);transition:transform .55s var(--ease)}
+#academia .acad-facts li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
+#academia .acad-facts li:hover{transform:translateY(-4px);border-color:var(--gold);color:rgba(245,241,232,.85)}
+#academia .acad-facts li:hover::before{transform:none}
+#academia .acad-facts li:hover::after{transform:scaleX(1)}
+#academia .acad-facts li:hover b{color:var(--gold2)}
+#academia .acad-facts b{transition:color .45s}
 /* Responsive stage */
 @media (max-width:900px){
   .stage{--blurmax:6px}
@@ -2504,6 +2515,16 @@ const CONFIG = {
     ["inicio","sobre","servicos","oportunidades","materiais","eventos","parceiros","anuncie","afro","academia","rede","contato"].forEach(id=>{ const s=document.getElementById(id); if(s) spy.observe(s); });
   } else $$(".reveal").forEach(el=>el.classList.add("in"));
 
+
+  /* Academia: números contam ao aparecer */
+  (function(){ const box=document.querySelector("#academia .acad-facts"); if(!box||!("IntersectionObserver" in window)) return;
+    const bs=[...box.querySelectorAll("b")], fin=bs.map(b=>b.textContent);
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    new IntersectionObserver((es,o)=>{ if(!es[0].isIntersecting) return; o.disconnect();
+      bs.forEach((b,i)=>{ const m=fin[i].match(/^(\d+)(.*)$/); if(!m) return; const n=+m[1], suf=m[2], t0=performance.now();
+        (function step(t){ const k=Math.min(1,(t-t0)/1200), e=1-Math.pow(1-k,3); b.textContent=Math.round(n*e)+suf; if(k<1) requestAnimationFrame(step); })(t0); });
+    },{threshold:.4}).observe(box);
+  })();
   /* ---------- Magnetic buttons + card tilt ---------- */
   if(finePointer && !reduce){
     $$(".magnetic").forEach(b=>{
