@@ -433,6 +433,16 @@ html,body{overflow-x:clip!important}
 #materiais .mat:hover li,#materiais .mat:focus-within li{color:rgba(245,241,232,.9)}
 #materiais .mat:hover .mat-tag,#materiais .mat:focus-within .mat-tag,#materiais .mat:hover .mat-more,#materiais .mat:focus-within .mat-more{color:var(--gold2)}
 #materiais .mat h3,#materiais .mat p,#materiais .mat li,#materiais .mat-tag,#materiais .mat-more{transition:color .45s var(--ease)}
+
+/* Eventos no padrão azul */
+#eventos .ev article:not(.feature){background:linear-gradient(165deg,#2A4596,#1D3580);border:1px solid rgba(245,183,59,.35)}
+#eventos .ev article:not(.feature):hover{border-color:rgba(245,183,59,.75);box-shadow:0 30px 50px -30px rgba(0,0,0,.7)}
+#eventos .ev .type{color:var(--gold2)}
+#eventos .ev h3{color:var(--ivory)}
+#eventos .ev p{color:rgba(245,241,232,.85)}
+#eventos .ev article.feature{border:1px solid rgba(245,183,59,.55);background:linear-gradient(200deg,rgba(8,20,69,.1),#081445 85%),radial-gradient(80% 60% at 70% 20%,#c8a45d66,transparent),linear-gradient(160deg,#1E3D93,#0B1B58)}
+#eventos .ev-note{color:rgba(245,241,232,.78)}
+#eventos .ev-agenda{color:var(--gold2)}
 /* Responsive stage */
 @media (max-width:900px){
   .stage{--blurmax:6px}
@@ -854,7 +864,7 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
   .stage{--blurmax:0px}
 }
 </style>
-<style id="ccab-a11y">footer .legal span,footer a[data-link="site"]{color:rgba(245,241,232,.78)}.sec.light .kicker,.about .kicker,.team-head .kicker,#oportunidades .kicker,#eventos .kicker,#eventos article .type{color:#7A5200}</style>
+<style id="ccab-a11y">footer .legal span,footer a[data-link="site"]{color:rgba(245,241,232,.78)}.sec.light .kicker,.about .kicker,.team-head .kicker,#oportunidades .kicker{color:#7A5200}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1365,7 +1375,7 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
   </section>
 
   <!-- F · EVENTOS E MISSÕES -->
-  <section class="sec light" id="eventos" aria-labelledby="t-ev">
+  <section class="sec mid" id="eventos" aria-labelledby="t-ev">
     <div class="wrap">
       <div class="reveal" style="max-width:780px">
         <span class="kicker">Eventos e missões</span>
@@ -1385,7 +1395,7 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
       </div>
       <div class="ev-note reveal">
         <span>Receba por e-mail a agenda de eventos, missões e rodadas de negócios da Câmara.</span>
-        <button type="button" class="link-u ev-agenda" style="color:#7A5200" data-lead="agenda">Quero receber a agenda →</button>
+        <button type="button" class="link-u ev-agenda" data-lead="agenda">Quero receber a agenda →</button>
       </div>
     </div>
   </section>
