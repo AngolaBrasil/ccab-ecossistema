@@ -1552,6 +1552,21 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
 @media (prefers-reduced-motion:reduce){
   .ccab-anuncie .ca-slide,.ccab-anuncie .ca-frame,.ccab-anuncie .ca-dot,.ccab-anuncie .ca-arrow{transition:none!important}
 }
+
+/* Banner ampliado */
+.ca-zoom{padding:0;border:0;background:transparent;max-width:min(94vw,560px);max-height:96vh;overflow:visible}
+.ca-zoom::backdrop{background:rgba(3,8,30,.82);backdrop-filter:blur(4px)}
+.ca-zoom[open]{animation:ca-zoom-in .35s cubic-bezier(.22,1,.36,1)}
+@keyframes ca-zoom-in{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.ca-zoom figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ca-zoom img{display:block;max-height:calc(96vh - 90px);max-width:100%;width:auto;height:auto;border-radius:10px;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+.ca-zoom figcaption{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;color:#F5F1E8;font-size:14px;letter-spacing:.06em}
+.ca-zoom-name{font-weight:600}
+.ca-zoom-link[hidden]{display:none}
+.ca-zoom-x{position:absolute;top:-14px;right:-14px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(245,241,232,.5);background:#081445;color:#F5F1E8;font-size:22px;line-height:1;cursor:pointer}
+.ca-zoom-x:hover{border-color:#F5B73B;color:#FAC555}
+@media (max-width:560px){.ca-zoom-x{top:6px;right:6px}}
+.ccab-anuncie .ca-card{cursor:zoom-in}
 /* Identidade do site: cabeçalho igual às demais seções */
 .ccab-anuncie .ca-head{margin-bottom:clamp(44px,5vw,64px);text-align:left}
 .ccab-anuncie .ca-head .h2{color:var(--ca-white);max-width:760px;margin:12px 0 0}
@@ -1640,6 +1655,23 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
     return '<div class="ca-card">' + frame + '</div>';
   }
 
+  /* Banner ampliado: clicar no anúncio abre a arte em tamanho grande */
+  var zoom = null;
+  function openZoom(ad){
+    if (!ad.imagem) { var b = document.querySelector('[data-lead="anunciar"]'); if (b) b.click(); return; }
+    if (!zoom) {
+      zoom = document.createElement("dialog"); zoom.className = "ca-zoom"; zoom.setAttribute("aria-label", "Anúncio ampliado");
+      zoom.innerHTML = '<button type="button" class="ca-zoom-x" aria-label="Fechar">×</button><figure><img alt=""><figcaption><span class="ca-zoom-name"></span><a class="btn btn-solid ca-zoom-link" target="_blank" rel="noopener noreferrer">Visitar o site <span class="arr">→</span></a></figcaption></figure>';
+      document.body.appendChild(zoom);
+      zoom.addEventListener("click", function(e){ if (e.target === zoom || e.target.closest(".ca-zoom-x")) zoom.close(); });
+    }
+    var img = zoom.querySelector("img"); img.src = ad.imagem; img.alt = ad.alt || ad.nome;
+    zoom.querySelector(".ca-zoom-name").textContent = ad.nome;
+    var a = zoom.querySelector(".ca-zoom-link");
+    if (ad.link) { a.href = ad.link; a.hidden = false; } else { a.removeAttribute("href"); a.hidden = true; }
+    if (zoom.showModal) zoom.showModal(); else zoom.setAttribute("open", "");
+  }
+
   function Carousel(el, items, mode){
     var self = this, n = items.length, idx = 0, timer = null;
     var hover = false, focus = false, visible = true, dragged = false;
@@ -1705,7 +1737,8 @@ footer{background:#050D33;padding:56px var(--gutter) 34px;color:rgba(245,241,232
     slides.forEach(function(s, i){
       s.addEventListener("click", function(e){
         if (dragged) { e.preventDefault(); return; }
-        if (active() && i !== idx) { e.preventDefault(); go(i, true); restart(); }
+        if (active() && i !== idx) { e.preventDefault(); go(i, true); restart(); return; }
+        e.preventDefault(); openZoom(items[i]);
       });
     });
 
