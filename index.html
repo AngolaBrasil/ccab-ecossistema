@@ -637,7 +637,7 @@ main.content{position:relative;z-index:2}
 
 /* Opportunities */
 .opp{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(32,37,43,.14);border-left:1px solid rgba(32,37,43,.14);margin-top:56px}
-.sector{position:relative;padding:36px 28px 32px;border-right:1px solid rgba(32,37,43,.14);border-bottom:1px solid rgba(32,37,43,.14);overflow:hidden;isolation:isolate;min-height:220px;display:flex;flex-direction:column;transition:color .45s var(--ease)}
+.sector{position:relative;background:#fff;padding:36px 28px 32px;border-right:1px solid rgba(32,37,43,.14);border-bottom:1px solid rgba(32,37,43,.14);overflow:hidden;isolation:isolate;min-height:220px;display:flex;flex-direction:column;transition:color .45s var(--ease)}
 .sector::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,var(--midnight),var(--navy));transform:translateY(101%);transition:transform .55s var(--ease)}
 .sector:hover,.sector:focus-within{color:var(--ivory)}
 .sector:hover::before,.sector:focus-within::before{transform:none}
