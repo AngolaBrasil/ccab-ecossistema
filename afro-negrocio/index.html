@@ -157,6 +157,9 @@ p { margin: 0; }
 .hero .lead { font-size: clamp(1.05rem, 2.2vw, 1.25rem); color: #E2E4EB; }
 .cta-row { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
 .corridor { position: relative; border: 1px solid var(--line-dark); background: linear-gradient(160deg, var(--graphite), var(--black)); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.75rem); display: grid; gap: 1rem; min-width: 0; }
+.corridor video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; background: #0B1643; border-radius: 4px; }
+#hero-media { padding: .75rem; }
+@media (min-width: 52.01rem) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
 .corridor svg { width: 100%; height: auto; display: block; }
 .corridor-cap { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-dark); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 @media (max-width: 52rem) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -455,21 +458,8 @@ body[data-review="on"] .slot { display: grid; align-content: center; min-height:
       <p class="pending" style="margin-top:1.25rem">Vídeo: confirmar legendas no YouTube. Para fundo, um MP4 curto e leve (10 a 20 s, sem áudio) carrega melhor que o YouTube</p>
     </div>
     <figure class="corridor" id="hero-media" style="margin:0">
-      <svg viewBox="0 0 440 300" role="img" aria-label="Ilustração de um corredor entre Brasil e Angola">
-        <defs>
-          <pattern id="tr" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22 11 0l11 22z" fill="none" stroke="#36383c" stroke-width="1"/></pattern>
-        </defs>
-        <rect width="440" height="300" fill="url(#tr)" opacity=".55"/>
-        <path d="M70 200C140 70 300 70 370 200" fill="none" stroke="#F5B73B" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
-        <circle cx="70" cy="200" r="30" fill="#0c0c0d" stroke="#F5B73B" stroke-width="2"/>
-        <circle cx="70" cy="200" r="9" fill="#F5B73B"/>
-        <circle cx="370" cy="200" r="30" fill="#0c0c0d" stroke="#F5B73B" stroke-width="2"/>
-        <circle cx="370" cy="200" r="9" fill="#F5B73B"/>
-        <rect x="203" y="86" width="34" height="34" fill="#F5B73B" transform="rotate(45 220 103)"/>
-        <text x="70" y="256" text-anchor="middle" fill="#f1f1ef" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="2">BRASIL</text>
-        <text x="370" y="256" text-anchor="middle" fill="#f1f1ef" font-family="IBM Plex Mono, monospace" font-size="15" letter-spacing="2">ANGOLA</text>
-      </svg>
-      <figcaption class="corridor-cap" id="hero-media-cap"><span>Corredor Brasil–Angola</span><span>Ilustração</span></figcaption>
+      <video id="hero-video" controls loop muted playsinline preload="none" width="1280" height="720" poster="/assets/d6627225c6ff8d.webp" src="/assets/ae87e7bb9d7cfc.mp4" data-leve="/assets/3e9a810f66309e.mp4" aria-label="Vídeo sem som sobre os serviços da Afro Negrócio"></video>
+      <figcaption class="corridor-cap" id="hero-media-cap"><span>Corredor Brasil–Angola</span><span>Nossos serviços</span></figcaption>
     </figure>
   </div>
 </section>
@@ -872,7 +862,7 @@ window.AN_DICT = {
   "Quero ser parceiro": "I want to become a partner",
   "BRASIL": "BRAZIL",
   "ANGOLA": "ANGOLA",
-  "<span>Corredor Brasil–Angola</span><span>Ilustração</span>": "<span>Brazil–Angola corridor</span><span>Illustration</span>",
+  "<span>Corredor Brasil–Angola</span><span>Nossos serviços</span>": "<span>Brazil–Angola corridor</span><span>Our services</span>",
   "Por onde começar": "Where to start",
   "Escolha seu objetivo": "Choose your goal",
   "Selecione o que sua empresa precisa agora. Levamos você à solução correspondente e já indicamos esse interesse no formulário.": "Select what your business needs right now. We take you to the matching solution and pre-select that interest in the form.",
@@ -1049,7 +1039,7 @@ window.AN_DICT = {
   "Afro Negrócio, agência oficial da Câmara de Comércio Angola Brasil, início da página": "Afro Negrócio, official agency of the Angola Brazil Chamber of Commerce, back to the top of the page",
   "Principal": "Main",
   "Idioma": "Language",
-  "Ilustração de um corredor entre Brasil e Angola": "Illustration of a corridor between Brazil and Angola",
+  "Vídeo sem som sobre os serviços da Afro Negrócio": "Silent video about the services of Afro Negrócio",
   "Cortes do podcast": "Podcast clips",
   "E-mail da agência": "Agency email",
   "Afro Negrócio, voltar ao topo": "Afro Negrócio, back to top",
@@ -1204,7 +1194,7 @@ window.AN_DICT = {
   "Quero ser parceiro": "Quiero ser aliado",
   "BRASIL": "BRASIL",
   "ANGOLA": "ANGOLA",
-  "<span>Corredor Brasil–Angola</span><span>Ilustração</span>": "<span>Corredor Brasil–Angola</span><span>Ilustración</span>",
+  "<span>Corredor Brasil–Angola</span><span>Nossos serviços</span>": "<span>Corredor Brasil–Angola</span><span>Nuestros servicios</span>",
   "Por onde começar": "Por dónde empezar",
   "Escolha seu objetivo": "Elija su objetivo",
   "Selecione o que sua empresa precisa agora. Levamos você à solução correspondente e já indicamos esse interesse no formulário.": "Seleccione lo que su empresa necesita ahora. Lo llevamos a la solución correspondiente y ya indicamos ese interés en el formulario.",
@@ -1381,7 +1371,7 @@ window.AN_DICT = {
   "Afro Negrócio, agência oficial da Câmara de Comércio Angola Brasil, início da página": "Afro Negrócio, agencia oficial de la Cámara de Comercio Angola Brasil, inicio de la página",
   "Principal": "Principal",
   "Idioma": "Idioma",
-  "Ilustração de um corredor entre Brasil e Angola": "Ilustración de un corredor entre Brasil y Angola",
+  "Vídeo sem som sobre os serviços da Afro Negrócio": "Vídeo sin sonido sobre los servicios de Afro Negrócio",
   "Cortes do podcast": "Cortes del podcast",
   "E-mail da agência": "Correo de la agencia",
   "Afro Negrócio, voltar ao topo": "Afro Negrócio, volver al inicio",
@@ -1536,7 +1526,7 @@ window.AN_DICT = {
   "Quero ser parceiro": "Je veux devenir partenaire",
   "BRASIL": "BRÉSIL",
   "ANGOLA": "ANGOLA",
-  "<span>Corredor Brasil–Angola</span><span>Ilustração</span>": "<span>Corridor Brésil–Angola</span><span>Illustration</span>",
+  "<span>Corredor Brasil–Angola</span><span>Nossos serviços</span>": "<span>Corridor Brésil–Angola</span><span>Nos services</span>",
   "Por onde começar": "Par où commencer",
   "Escolha seu objetivo": "Choisissez votre objectif",
   "Selecione o que sua empresa precisa agora. Levamos você à solução correspondente e já indicamos esse interesse no formulário.": "Sélectionnez ce dont votre entreprise a besoin maintenant. Nous vous amenons à la solution correspondante et indiquons déjà cet intérêt dans le formulaire.",
@@ -1713,7 +1703,7 @@ window.AN_DICT = {
   "Afro Negrócio, agência oficial da Câmara de Comércio Angola Brasil, início da página": "Afro Negrócio, agence officielle de la Chambre de Commerce Angola Brésil, haut de la page",
   "Principal": "Principal",
   "Idioma": "Langue",
-  "Ilustração de um corredor entre Brasil e Angola": "Illustration d'un corridor entre le Brésil et l'Angola",
+  "Vídeo sem som sobre os serviços da Afro Negrócio": "Vidéo sans son sur les services d'Afro Negrócio",
   "Cortes do podcast": "Extraits du podcast",
   "E-mail da agência": "E-mail de l'agence",
   "Afro Negrócio, voltar ao topo": "Afro Negrócio, retour en haut",
@@ -2285,8 +2275,9 @@ window.AN_UI = {
     /* Vídeo da abertura. Deixe "provider" vazio para manter a ilustração.
        provider: "youtube" | "vimeo" | "file"
        id: código do vídeo (YouTube/Vimeo). file: endereço do MP4 (provider "file").
+       fundo: true põe este vídeo atrás do título e esconde o quadro com o vídeo dos serviços.
        poster: imagem de capa opcional. title: nome do vídeo. transcript: link da transcrição. captions: link do arquivo .vtt (somente "file"). */
-    video: { provider: "youtube", id: "bsjTACLw8J8", file: "", poster: "https://i.ytimg.com/vi/bsjTACLw8J8/hqdefault.jpg", title: "Assista ao vídeo da Afro Negrócio", transcript: "", captions: "" },
+    video: { fundo: false, provider: "youtube", id: "bsjTACLw8J8", file: "", poster: "https://i.ytimg.com/vi/bsjTACLw8J8/hqdefault.jpg", title: "Assista ao vídeo da Afro Negrócio", transcript: "", captions: "" },
     /* Podcast em formato de catálogo: um episódio em destaque e três cortes verticais (shorts).
        provider: "youtube" | "vimeo" | "file". id: código do vídeo. file: endereço do MP4 (provider "file").
        title e description são opcionais. poster: capa opcional (sem ela, usa a miniatura do YouTube).
@@ -2315,6 +2306,17 @@ window.AN_UI = {
   document.body.setAttribute("data-review", CONFIG.reviewMode ? "on" : "off");
 
 
+  /* vídeo dos serviços no quadro da abertura: toca sozinho e sem som depois que a página carrega.
+     Com "reduzir movimento" ou "economia de dados" ativos, espera a pessoa apertar o play. */
+  (function () {
+    var hv = document.getElementById("hero-video");
+    if (!hv) return;
+    if (window.innerWidth < 832) hv.src = hv.getAttribute("data-leve");
+    if (reduceMotion || (navigator.connection && navigator.connection.saveData)) return;
+    var ir = function () { hv.muted = true; var p = hv.play(); if (p && p.catch) p.catch(function () {}); };
+    if (document.readyState === "complete") ir(); else window.addEventListener("load", ir);
+  })();
+
   /* vídeo de fundo da abertura: mudo, em loop e sem controles. O botão "Assistir com som" abre o vídeo em uma janela.
      Com "reduzir movimento" ou "economia de dados" ativos, o fundo em vídeo não carrega. */
   (function () {
@@ -2337,7 +2339,7 @@ window.AN_UI = {
     var embedBlocked = v.provider !== "file" && (location.protocol === "file:" || !!window.claude);
 
     /* fundo */
-    if (!reduceMotion && !saveData && !embedBlocked) {
+    if (v.fundo && !reduceMotion && !saveData && !embedBlocked) {
       var bg = document.createElement("div");
       bg.className = "hero-bg";
       bg.setAttribute("aria-hidden", "true");
