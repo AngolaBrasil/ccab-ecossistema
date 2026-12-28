@@ -32,6 +32,7 @@
 ErrorDocument 404 /404.html
 Options -Indexes
 <IfModule mod_rewrite.c>
+  RewriteRule ^turismo\-em\-angola\-2/?$ /turismo-em-angola/ [NE,R=301,L]
   RewriteRule ^politica\-de\-privacidade/?$ /privacidade/ [NE,R=302,L]
   RewriteRule ^termos/?$ /termos-de-uso/ [NE,R=302,L]
   RewriteRule ^caminter\-2/?$ /caminter/ [NE,R=302,L]
