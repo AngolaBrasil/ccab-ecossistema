@@ -43,6 +43,7 @@ Options -Indexes
   RewriteRule ^escritorios/?$ /caminter/#cm-escritorios [NE,R=301,L]
   RewriteRule ^sobre\-nos/?$ /#sobre [NE,R=301,L]
   RewriteRule ^home/?$ / [NE,R=301,L]
+  RewriteRule ^novo\-site/?$ / [NE,R=301,L]
   RewriteRule ^capitacao\-profissional/?$ /academia/ [NE,R=301,L]
   RewriteRule ^eventos/?$ /#eventos [NE,R=301,L]
   RewriteRule ^asociese/?$ /#form [NE,R=301,L]
