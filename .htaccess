@@ -28,27 +28,27 @@
   RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
 </IfModule>
 
-# Endereços do site anterior (temporários até a troca ser confirmada; depois passar para 301)
+# Endereços do site anterior (definitivos desde 28/12/2026)
 ErrorDocument 404 /404.html
 Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteRule ^turismo\-em\-angola\-2/?$ /turismo-em-angola/ [NE,R=301,L]
-  RewriteRule ^politica\-de\-privacidade/?$ /privacidade/ [NE,R=302,L]
-  RewriteRule ^termos/?$ /termos-de-uso/ [NE,R=302,L]
-  RewriteRule ^caminter\-2/?$ /caminter/ [NE,R=302,L]
-  RewriteRule ^caminter2/?$ /caminter/ [NE,R=302,L]
-  RewriteRule ^nossos\-servicos/?$ /#servicos [NE,R=302,L]
-  RewriteRule ^negocios\-internacionais/?$ /#servicos [NE,R=302,L]
-  RewriteRule ^agencia\-arkhe/?$ /afro-negrocio/ [NE,R=302,L]
-  RewriteRule ^escritorios/?$ /caminter/#cm-escritorios [NE,R=302,L]
-  RewriteRule ^sobre\-nos/?$ /#sobre [NE,R=302,L]
-  RewriteRule ^home/?$ / [NE,R=302,L]
-  RewriteRule ^capitacao\-profissional/?$ /academia/ [NE,R=302,L]
-  RewriteRule ^eventos/?$ /#eventos [NE,R=302,L]
-  RewriteRule ^asociese/?$ /#form [NE,R=302,L]
-  RewriteRule ^elementor\-6555/?$ / [NE,R=302,L]
-  RewriteRule ^feed/?$ /conteudos/ [NE,R=302,L]
-  RewriteRule ^sitemap_index\.xml$ /sitemap.xml [R=302,L]
+  RewriteRule ^politica\-de\-privacidade/?$ /privacidade/ [NE,R=301,L]
+  RewriteRule ^termos/?$ /termos-de-uso/ [NE,R=301,L]
+  RewriteRule ^caminter\-2/?$ /caminter/ [NE,R=301,L]
+  RewriteRule ^caminter2/?$ /caminter/ [NE,R=301,L]
+  RewriteRule ^nossos\-servicos/?$ /#servicos [NE,R=301,L]
+  RewriteRule ^negocios\-internacionais/?$ /#servicos [NE,R=301,L]
+  RewriteRule ^agencia\-arkhe/?$ /afro-negrocio/ [NE,R=301,L]
+  RewriteRule ^escritorios/?$ /caminter/#cm-escritorios [NE,R=301,L]
+  RewriteRule ^sobre\-nos/?$ /#sobre [NE,R=301,L]
+  RewriteRule ^home/?$ / [NE,R=301,L]
+  RewriteRule ^capitacao\-profissional/?$ /academia/ [NE,R=301,L]
+  RewriteRule ^eventos/?$ /#eventos [NE,R=301,L]
+  RewriteRule ^asociese/?$ /#form [NE,R=301,L]
+  RewriteRule ^elementor\-6555/?$ / [NE,R=301,L]
+  RewriteRule ^feed/?$ /conteudos/ [NE,R=301,L]
+  RewriteRule ^sitemap_index\.xml$ /sitemap.xml [R=301,L]
   # imagens antigas continuam valendo, sem executar nada dentro delas
   RewriteRule ^wp-content/uploads/.*\.(php|phtml|phar|sh|cgi)$ - [F,L,NC]
   RewriteRule ^\.git - [F,L]
