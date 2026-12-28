@@ -14,6 +14,9 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
 
+/* o domínio principal usa PHP 7.4, que não tem str_contains */
+if (!function_exists('str_contains')) { function str_contains($h, $n) { return $n === '' || strpos($h, $n) !== false; } }
+
 const DESTINO = 'contato@angolabrasil.org.br';
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') { echo json_encode(['ok'=>true,'status'=>'online']); exit; }
