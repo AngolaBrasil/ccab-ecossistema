@@ -378,6 +378,7 @@ body{background:var(--bg)!important}
 .stat b{color:#fff!important}
 .sheet-hero{background:linear-gradient(135deg,hsl(var(--h,220) 28% 24%),hsl(var(--h,220) 24% 15%))!important;border-bottom:2px solid hsl(var(--h,220) 45% 58%)}
 .together span{color:#D8B25A!important}
+a.btn{text-decoration:none}
 </style>
 
 <script>(function(){try{var a=document.querySelector(".ccab-bar a[aria-current=page]");if(a&&a.scrollIntoView)a.parentNode.parentNode.scrollLeft=a.offsetLeft-60;}catch(e){}})();</script>
@@ -401,10 +402,10 @@ body{background:var(--bg)!important}
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
       <i class="sep" aria-hidden="true"></i>
-      <button type="button" class="btn gold entrar" data-auth="login">
+      <a class="btn gold entrar" href="https://radar.angolabrasil.org.br/academia/entrar">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7Z"/></svg><span>Entrar</span>
-      </button>
-      <button type="button" class="btn gold" data-auth="signup">Criar Conta</button>
+      </a>
+      <a class="btn gold" href="https://radar.angolabrasil.org.br/academia/cadastrar">Criar Conta</a>
     </div>
   </div>
   <div class="searchbar" id="searchbar" hidden>
@@ -422,7 +423,7 @@ body{background:var(--bg)!important}
         <p>Mentorias online para empreender entre Angola e Brasil.</p>
         <div class="hero-cta">
           <button type="button" class="btn gold" data-go="cursos">Explorar cursos</button>
-          <button type="button" class="btn line" data-auth="signup">Criar conta</button>
+          <a class="btn line" href="https://radar.angolabrasil.org.br/academia/cadastrar">Criar conta</a>
         </div>
         <dl class="hero-stats">
           <div><dt>18+</dt><dd>anos de operação</dd></div>
@@ -732,20 +733,6 @@ body{background:var(--bg)!important}
       '</div>');
   }
 
-  function openAuth(mode){
-    var signup = mode === "signup";
-    showSheet(CLOSE+
-      '<div class="sheet-title" style="padding-top:34px"><span class="kicker">Academia da Câmara de Comércio Angola Brasil</span><h2 id="sheet-title">'+(signup?"Criar conta":"Entrar")+'</h2></div>'+
-      '<div class="sheet-body"><form class="form" id="auth-form" novalidate>'+
-        (signup?'<label for="auth-name">Nome<input id="auth-name" type="text" autocomplete="name"></label>':'')+
-        '<label for="auth-mail">E-mail<input id="auth-mail" type="email" autocomplete="email" data-focus></label>'+
-        '<label for="auth-pass">Senha<input id="auth-pass" type="password" autocomplete="'+(signup?"new-password":"current-password")+'"></label>'+
-        '<button type="submit" class="btn gold">'+(signup?"Criar conta":"Entrar")+'</button>'+
-        '<div class="msg" id="auth-msg" role="status"></div>'+
-        '<button type="button" class="switch" data-auth="'+(signup?"login":"signup")+'">'+(signup?"Já tenho conta":"Quero criar uma conta")+'</button>'+
-      '</form></div>', true);
-  }
-
   function openContact(){
     showSheet(CLOSE+
       '<div class="sheet-title" style="padding-top:34px"><span class="kicker">Agência da Câmara de Comércio Angola Brasil</span><h2 id="sheet-title">Fale com a gente</h2></div>'+
@@ -790,7 +777,7 @@ body{background:var(--bg)!important}
 
   document.addEventListener("click", function(ev){
     if(ev.target === overlay){ closeSheet(); return; }
-    var t = ev.target.closest("[data-open],[data-close],[data-go],[data-track],[data-pick],[data-auth],[data-copy]");
+    var t = ev.target.closest("[data-open],[data-close],[data-go],[data-track],[data-pick],[data-copy]");
     if(!t){
       if(ev.target.closest("#search-toggle")){
         var willShow = searchBar.hidden;
@@ -802,7 +789,6 @@ body{background:var(--bg)!important}
     }
     if(t.hasAttribute("data-close")){ closeSheet(); return; }
     if(t.hasAttribute("data-copy")){ copyMail(t); return; }
-    if(t.hasAttribute("data-auth")){ openAuth(t.getAttribute("data-auth")); return; }
     if(t.hasAttribute("data-open")){
       var id = t.getAttribute("data-open");
       var keep = lastFocus;
@@ -813,13 +799,6 @@ body{background:var(--bg)!important}
     if(t.hasAttribute("data-track")){ state.track = t.getAttribute("data-track"); renderChips(); renderCatalog(); return; }
     if(t.hasAttribute("data-pick")){ state.track = t.getAttribute("data-pick"); renderChips(); renderCatalog(); go("cursos"); return; }
     if(t.hasAttribute("data-go")){ go(t.getAttribute("data-go")); }
-  });
-
-  document.addEventListener("submit", function(ev){
-    if(ev.target.id !== "auth-form") return;
-    ev.preventDefault();
-    var m = document.getElementById("auth-msg");
-    if(m) m.textContent = "Versão de demonstração: o cadastro ainda não está ativo e nenhum dado foi enviado. Para agendar, fale com a agência por e-mail.";
   });
 
   document.addEventListener("keydown", function(ev){
