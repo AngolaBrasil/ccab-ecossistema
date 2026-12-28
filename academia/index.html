@@ -180,7 +180,7 @@ section[id]{scroll-margin-top:108px}
 .tile b{font:800 24px/1 var(--font-display)}
 .tile span{font-size:13px;line-height:1.3;color:#dbe5ff}
 
-.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .event{display:grid;grid-template-columns:128px 1fr;border:1px solid rgba(245,183,59,.45);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#0c1d55,#071030);min-width:0}
 .event .art{--h:50;display:grid;place-items:center;font:800 28px var(--font-display);
   background:radial-gradient(circle at 80% 15%,hsl(var(--h) 85% 58%/.65),transparent 60%),linear-gradient(135deg,hsl(var(--h) 55% 28%),hsl(calc(var(--h) + 30) 60% 12%))}
@@ -277,7 +277,8 @@ section[id]{scroll-margin-top:108px}
 .ccab-bar li a:hover{color:#FAC555;border-color:rgba(245,183,59,.5)}
 .ccab-bar li a[aria-current="page"]{color:#081445;background:#F5B73B}
 .ccab-bar a:focus-visible{outline:2px solid #FAC555;outline-offset:2px}
-@media (max-width:760px){.ccab-bar .cb-home span{display:none}.ccab-bar .cb-in{gap:10px}.ccab-bar li a{padding:6px 10px;font-size:11.5px}}
+@media (max-width:760px){.ccab-bar .cb-home span{display:none}.ccab-bar .cb-in{gap:10px}.ccab-bar li a{padding:12px 12px;font-size:12px}}
+@media (max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}
 </style>
 <nav class="ccab-bar" aria-label="Páginas da Câmara de Comércio Angola Brasil"><div class="cb-in">
   <a class="cb-home" href="https://angolabrasil.org.br/" aria-label="Câmara de Comércio Angola Brasil, página inicial"><img src="/assets/fb65325bf8de93.png" alt=""><span>Câmara de Comércio<br>Angola Brasil</span></a>
@@ -367,7 +368,7 @@ body{background:var(--bg)!important}
 .tile i{font-style:normal;font:600 10.5px/1 var(--font-body);letter-spacing:.16em;color:hsl(var(--h) 55% 74%)}
 .tile b{font:600 15px/1.3 var(--font-body)!important;color:#fff}
 .tile span{font-size:12.5px!important;color:#97A3C6!important}
-.events{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))!important}
+.events{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important}
 .event{display:block!important;background:var(--panel)!important;border:1px solid var(--line)!important;border-left:4px solid #D8B25A!important;border-radius:6px!important}
 .event .txt{padding:24px!important}
 .ev-k{font:600 10.5px/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:#D8B25A}
