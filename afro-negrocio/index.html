@@ -2307,13 +2307,17 @@ window.AN_UI = {
 
 
   /* vídeo dos serviços no quadro da abertura: toca sozinho e sem som depois que a página carrega.
-     Com "reduzir movimento" ou "economia de dados" ativos, espera a pessoa apertar o play. */
+     Toca sozinho para todos, por pedido da agência; os controles permitem pausar. */
   (function () {
     var hv = document.getElementById("hero-video");
     if (!hv) return;
     if (window.innerWidth < 832) hv.src = hv.getAttribute("data-leve");
-    if (reduceMotion || (navigator.connection && navigator.connection.saveData)) return;
+    /* se o navegador barrar o início, tenta de novo no primeiro toque, clique ou rolagem */
+    var ev = ["pointerdown", "keydown", "scroll"];
     var ir = function () { hv.muted = true; var p = hv.play(); if (p && p.catch) p.catch(function () {}); };
+    var deNovo = function () { if (hv.paused) ir(); };
+    ev.forEach(function (e) { window.addEventListener(e, deNovo, { passive: true, once: true }); });
+    hv.addEventListener("playing", function () { ev.forEach(function (e) { window.removeEventListener(e, deNovo); }); }, { once: true });
     if (document.readyState === "complete") ir(); else window.addEventListener("load", ir);
   })();
 
